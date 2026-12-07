@@ -212,6 +212,16 @@ dialog form{justify-content:flex-end}
 .catmsg{font-size:12px;color:var(--soft);margin:10px 0 8px}
 .catacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:650px){.catbar{padding:6px 8px 0}}
+.ctrls{display:flex;gap:6px;align-items:center;margin-left:auto}
+.sel{position:relative;display:inline-flex}
+.sel select{appearance:none;-webkit-appearance:none;font:12px var(--font);color:var(--ink);min-height:30px;padding:3px 26px 3px 10px;border:2px solid var(--edge);border-radius:3px;background:#fff7e4;box-shadow:0 2px 0 #9170b4,inset 0 2px 0 #ffffffa0;cursor:pointer}
+.sel::after{content:"";position:absolute;right:9px;top:50%;width:0;height:0;margin-top:-2px;border:4px solid transparent;border-top:5px solid var(--edge);border-bottom:0;pointer-events:none}
+.sel select:focus-visible{outline:2px dashed #7352c4;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.xbtn{width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--edge);background:#fff6fb;color:var(--edge);font:13px/1 var(--mono);padding:0;cursor:pointer;flex:none}
+@media(hover:hover) and (pointer:fine){.xbtn:hover{background:#fbc9df}}
+.xbtn:active{transform:translateY(1px)}
+.foot{flex-wrap:wrap;row-gap:8px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media(max-width:650px){
@@ -244,8 +254,7 @@ dialog form{justify-content:flex-end}
   </header>
   <div class="window" id="game">
     <div class="bar"><span class="ttl"><canvas class="pixel" data-icon="heart" width="9" height="9" aria-hidden="true"></canvas><span id="pzl">choseong.exe</span></span><span class="wbtn" aria-hidden="true"><i>-</i><i>□</i><i>×</i></span></div>
-    <div class="diffs" id="diffs" role="tablist" aria-label="난이도"></div>
-    <div class="catbar"><span>카테고리</span><b id="catNow"></b><button class="btn mini" id="catBtn" type="button">바꾸기</button></div>
+        <div class="catbar"><span>카테고리</span><b id="catNow"></b><button class="btn mini" id="catBtn" type="button">바꾸기</button></div>
     <div class="deck">
       <section class="scene" aria-label="도트 토끼 모모">
         <div class="petals" id="petals" aria-hidden="true"></div>
@@ -271,13 +280,13 @@ dialog form{justify-content:flex-end}
         </div>
       </section>
     </div>
-    <footer class="foot"><div class="stamps"><span id="stamp-count">정답 0 / 5</span><div class="stamps" id="stamps" aria-hidden="true"></div></div><button class="btn modebtn" id="bMode" type="button">연습 모드</button></footer>
+    <footer class="foot"><div class="stamps"><span id="stamp-count">정답 0 / 5</span><div class="stamps" id="stamps" aria-hidden="true"></div></div><div class="ctrls"><label class="sel"><span class="sr">난이도</span><select id="diffSel" aria-label="난이도"></select></label><button class="btn modebtn" id="bMode" type="button">연습 모드</button></div></footer>
   </div>
   <footer class="sitefoot"><nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav><div>© 2026 오늘의 초성</div></footer>
 </main>
-<dialog id="rules"><div class="bar"><span class="ttl">help.txt</span><span class="wbtn" aria-hidden="true"><i>×</i></span></div><div class="in"><h2>게임 방법</h2><ul><li>매일 5개 카테고리에서 한 문제씩, 초성을 보고 단어를 맞혀요. 띄어쓰기는 상관없어요.</li><li>틀리거나 힌트를 쓰면 하트가 하나 줄어요. 한 번에 맞히면 100점, 하트 1개 쓰면 70점, 2개 쓰면 40점에 난이도 배수를 곱해요.</li><li><b>쉬움 ×1</b> 설명이 처음부터 보이고, 힌트는 첫 글자</li><li><b>보통 ×2</b> 힌트는 설명 → 첫 글자</li><li><b>어려움 ×3</b> 어려운 단어, 힌트는 설명만</li><li><b>최고 어려움 ×5</b> 힌트 없음, 하트 2개, 문제당 30초</li><li>난이도마다 문제와 기록이 따로예요. 하루에 네 난이도 모두 도전할 수 있어요.</li><li>다 풀면 결과를 복사해서 친구에게 보내보세요. 문제는 매일 자정에 바뀌어요.</li></ul><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
-<dialog id="catDlg"><div class="bar"><span class="ttl">category.txt</span><span class="wbtn" aria-hidden="true"><i>×</i></span></div><div class="in"><h2>카테고리 고르기</h2><div class="chips" id="catChips"></div><p class="catmsg" id="catMsg"></p><div class="catacts"><button class="btn" id="catAll" type="button">기본 5종으로</button><form method="dialog" style="margin:0"><button class="btn">취소</button></form><button class="btn primary" id="catSave" type="button">이걸로 풀기</button></div></div></dialog>
-<dialog id="stat"><div class="bar"><span class="ttl">record.txt</span><span class="wbtn" aria-hidden="true"><i>×</i></span></div><div class="in"><h2>내 기록</h2><div class="stattabs" id="statTabs"></div><div class="stats" id="statBody"></div><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
+<dialog id="rules"><div class="bar"><span class="ttl">help.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>게임 방법</h2><ul><li>매일 5개 카테고리에서 한 문제씩, 초성을 보고 단어를 맞혀요. 띄어쓰기는 상관없어요.</li><li>틀리거나 힌트를 쓰면 하트가 하나 줄어요. 한 번에 맞히면 100점, 하트 1개 쓰면 70점, 2개 쓰면 40점에 난이도 배수를 곱해요.</li><li><b>쉬움 ×1</b> 설명이 처음부터 보이고, 힌트는 첫 글자</li><li><b>보통 ×2</b> 힌트는 설명 → 첫 글자</li><li><b>어려움 ×3</b> 어려운 단어, 힌트는 설명만</li><li><b>최고 어려움 ×5</b> 힌트 없음, 하트 2개, 문제당 30초</li><li>난이도마다 문제와 기록이 따로예요. 하루에 네 난이도 모두 도전할 수 있어요.</li><li>다 풀면 결과를 복사해서 친구에게 보내보세요. 문제는 매일 자정에 바뀌어요.</li></ul><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
+<dialog id="catDlg"><div class="bar"><span class="ttl">category.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>카테고리 고르기</h2><div class="chips" id="catChips"></div><p class="catmsg" id="catMsg"></p><div class="catacts"><button class="btn" id="catAll" type="button">기본 5종으로</button><form method="dialog" style="margin:0"><button class="btn">취소</button></form><button class="btn primary" id="catSave" type="button">이걸로 풀기</button></div></div></dialog>
+<dialog id="stat"><div class="bar"><span class="ttl">record.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>내 기록</h2><div class="stattabs" id="statTabs"></div><div class="stats" id="statBody"></div><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -394,12 +403,12 @@ const score=()=>S.res.reduce((t,r)=>t+(r.ok?PTS[r.w]*L.mult:0),0);
 const revealed=w=>L.hints.slice(0,w);
 
 function tabs(){
-  $('diffs').replaceChildren(...LV.map((x,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';
+  const sel=$('diffSel');
+  sel.replaceChildren(...LV.map((x,i)=>{const o=document.createElement('option');o.value=i;
     const st=store.get(keyOf(x),null),done=st&&st.res.length>=5;
-    b.className='diff'+(i===li?' on':'')+(done?' done':'');b.setAttribute('aria-selected',i===li);
-    b.innerHTML=`<span>${x.name}</span><small>${done?'완료 ✓':'×'+x.mult}</small>`;
-    b.onclick=()=>{if(i===li&&!practice)return;li=i;L=LV[i];store.set('cho-level',i);practice=false;start(true)};return b}));
+    o.textContent=`${x.name} ×${x.mult}${done?' ✓':''}`;o.selected=i===li;return o}));
 }
+$('diffSel').onchange=e=>{const i=+e.target.value;li=i;L=LV[i];store.set('cho-level',i);practice=false;start(true)};
 
 function catbar(){$('catNow').textContent=isBase()?'기본 5종 (음식·동물·속담·사자성어·나라)':chosen.join(' · ')}
 $('catBtn').onclick=()=>{
@@ -599,6 +608,7 @@ $('bStat').onclick=()=>{
   const render=()=>{$('statTabs').replaceChildren(...LV.map((x,i)=>{const b=document.createElement('button');b.type='button';b.className='diff mini'+(i===si?' on':'');b.textContent=x.name;b.onclick=()=>{si=i;render()};return b}));$('statBody').innerHTML=statHTML(LV[si])};
   render();$('stat').showModal();
 };
+document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.xbtn').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 function route(){const h=location.hash.slice(1);if(h==='about'||h==='privacy')location.replace(h+'.html')}
 addEventListener('hashchange',route);
 route();
