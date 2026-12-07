@@ -641,7 +641,7 @@ function tick(){
   $('cd').textContent=`${$('cd').dataset.streak||''}새 문제까지 ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
 }
 const timer=setInterval(tick,1000);
-const SITE=/^https?:/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)?location.origin+location.pathname:'https://chaenny3000.github.io/momo/';
+const SITE=/^https?:/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)?location.origin+location.pathname:'https://momogarden.kr/';
 $('share').onclick=()=>{
   const em={g:'🟩',y:'🟨',o:'🟧',x:'⬛'};
   const ok=S.res.filter(r=>r.ok).length,first=S.res.filter(r=>r.ok&&r.w===0).length;
