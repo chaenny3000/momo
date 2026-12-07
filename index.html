@@ -163,7 +163,8 @@ dialog .in{padding:16px}
 dialog h2{margin:0 0 10px;font:700 22px "Galmuri11",sans-serif}
 dialog ul{padding-left:18px;line-height:1.7;margin:0}
 dialog form{justify-content:flex-end}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;text-align:center}
+.stats .empty{grid-column:1/-1;margin:4px 0;line-height:1.7}
 .stats b{display:block;font:700 22px var(--mono)}.stats span{font-size:11px}
 
 /* 페이지 */
@@ -244,7 +245,7 @@ dialog form{justify-content:flex-end}
   <article class="window page" id="about" hidden>
   <div class="bar"><span class="ttl">about.txt</span><a class="btn" href="#">← 게임으로</a></div><div class="pbody">
   <h2>오늘의 초성 소개</h2>
-  <p>오늘의 초성은 초성만 보고 정답을 맞히는 하루 한 판 퀴즈예요. 매일 자정에 음식, 동물, 속담, 사자성어, 나라 다섯 가지 카테고리에서 한 문제씩 새로 나와요. 같은 날에는 누구나 같은 문제를 풀기 때문에 친구, 가족과 점수를 비교하며 즐길 수 있어요.</p>
+  <p>오늘의 초성은 초성만 보고 정답을 맞히는 하루 한 판 퀴즈예요. 매일 자정에 음식, 동물, 속담, 사자성어, 나라 다섯 가지 카테고리에서 한 문제씩 새로 나와요. 문제는 사람마다 다르게 나오고, 한 번 푼 문제는 한동안 다시 나오지 않아요. 결과를 친구, 가족과 공유해서 누가 더 잘하는지 겨뤄 보세요.</p>
   <h3>이렇게 즐겨요</h3>
   <ul>
     <li>출근길이나 쉬는 시간에 3분이면 한 판을 끝낼 수 있어요.</li>
@@ -365,13 +366,25 @@ const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const cho=c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CH[Math.floor(k/588)]:c};
 const norm=t=>t.normalize('NFC').replace(/\s+/g,'');
 const pad=(n,w=2)=>String(n).padStart(w,'0');
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// 저장소: localStorage를 못 쓰는 환경에서도 이번 방문 동안은 기록이 유지되게 메모리에 같이 보관
+const MEM={};
+const store={get(k,d){try{const v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return k in MEM?JSON.parse(MEM[k]):d},set(k,v){MEM[k]=JSON.stringify(v);try{localStorage.setItem(k,MEM[k])}catch(e){}}};
 const now=new Date();
 const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const day=Math.max(0,Math.round((today-new Date(2026,11,1))/864e5));
-const dateStr=`${today.getFullYear()}.${pad(today.getMonth()+1)}.${pad(today.getDate())}`;
-function shuffled(n,seed){let s=seed>>>0;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const dailySet=()=>CATS.map((c,ci)=>{const l=DATA[c].l;return {c,i:shuffled(l.length,7919*(ci+1)+2026)[day%l.length]}});
+const WD='일월화수목금토';
+const dateStr=`${today.getMonth()+1}월 ${today.getDate()}일 ${WD[today.getDay()]}요일`;
+const dateShort=`${today.getMonth()+1}/${today.getDate()}`;
+// 사람마다 다른 문제: 기기별 고유값 + 날짜로 뽑고, 이미 푼 문제는 다 돌기 전까지 다시 안 나오게
+let uid=store.get('cho-uid',0);if(!uid){uid=1+Math.floor(Math.random()*2147483646);store.set('cho-uid',uid)}
+function dailySet(){
+  const seen=store.get('cho-seen',{});let s=(uid^Math.imul(day+1,2654435761))>>>0;
+  const rnd=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+  const set=CATS.map(c=>{const n=DATA[c].l.length;let used=seen[c]||[];if(used.length>=n)used=[];
+    const left=[...Array(n).keys()].filter(i=>!used.includes(i));const i=left[Math.floor(rnd()*left.length)];
+    seen[c]=[...used,i];return {c,i}});
+  store.set('cho-seen',seen);return set;
+}
 const randomSet=()=>CATS.map(c=>({c,i:Math.floor(Math.random()*DATA[c].l.length)}));
 const KEY='cho-day-'+day;
 let practice=false,S,lastQ=-1,lastLives=3,lastResN=0,shown=0;
@@ -382,8 +395,8 @@ const score=()=>S.res.reduce((t,r)=>t+(r.ok?PTS[r.w]:0),0);
 
 function start(){
   if(practice){S={set:randomSet(),res:[],cur:0,w:0};$('pzl').textContent='practice.exe · 연습 모드';$('bMode').textContent='오늘의 문제'}
-  else{S=store.get(KEY,null)||{set:dailySet(),res:[],cur:0,w:0};$('pzl').textContent=`choseong.exe · #${day+1} · ${dateStr}`;$('bMode').textContent='연습 모드'}
-  $('sub').textContent=practice?'PRACTICE MODE':`DAILY CHOSEONG #${day+1}`;
+  else{S=store.get(KEY,null)||{set:dailySet(),res:[],cur:0,w:0};$('pzl').textContent=`choseong.exe · ${dateStr}`;$('bMode').textContent='연습 모드'}
+  $('sub').textContent=practice?'연습 모드 · 기록에 남지 않아요':`${dateStr}의 문제`;
   lastQ=-1;lastResN=S.res.length;shown=score();$('score').textContent=pad(shown,3);
   if(S.res.length>=5){showResult(false);return}
   $('play').hidden=false;$('result').hidden=true;
@@ -482,8 +495,9 @@ function showResult(fresh){
   status();
   if(fresh&&!practice){
     const st=store.get('cho-stats',{played:0,perfect:0,streak:0,best:0,total:0,last:-1});
-    if(st.last!==day){st.played++;st.total+=score();if(S.res.every(r=>r.ok))st.perfect++;st.streak=st.last===day-1?st.streak+1:1;st.best=Math.max(st.best,st.streak);st.last=day;store.set('cho-stats',st)}
+    if(st.last!==day){st.played++;st.total+=score();if(S.res.every(r=>r.ok))st.perfect++;st.streak=st.last===day-1?st.streak+1:1;st.best=Math.max(st.best,st.streak);st.top=Math.max(st.top||0,score());st.last=day;store.set('cho-stats',st)}
   }
+  const stx0=store.get('cho-stats',{streak:0,last:-9}),stx={streak:stx0.last>=day-1?stx0.streak:0};
   const ok=S.res.filter(r=>r.ok).length,sc=score();
   $('play').hidden=true;$('result').hidden=false;
   $('result-title').textContent=`${ok===5?'퍼펙트!':ok>=3?'잘했어요!':'내일 다시 도전!'} ${sc}점`;
@@ -491,27 +505,44 @@ function showResult(fresh){
   const col={g:'var(--g)',y:'var(--y)',o:'var(--o)',x:'var(--x)'};
   $('res').innerHTML=S.set.map((_,k)=>{const q=item(k);return `<li style="--d:${150+k*90}ms"><i style="background:${col[grade(S.res[k])]}"></i><small>${q.c}</small><span>${q.a}</span></li>`}).join('');
   $('share').hidden=practice;$('cd').hidden=practice;
-  $('share').textContent='결과 복사해서 공유';
+  $('share').textContent='친구에게 자랑하기';
+  $('cd').dataset.streak=practice?'':stx.streak>1?`🔥 ${stx.streak}일 연속 도전 중 · `:'';
   $('again').textContent=practice?'연습 한 판 더':'연습 모드로 더 풀기';
   const old=document.querySelector('.fallback');if(old)old.remove();
   say(ok===5?'완벽해! 내일도 놀러 와 ♡':ok>=3?'잘했어! 내일 또 하자':'모모랑 내일 또 하자!');
   if(fresh){bunny(ok>=3?'jump':'sad');setTimeout(()=>burst($('result-title'),ok===5?80:ok>=3?40:16,ok===5?1.3:1),200);$('result-title').focus({preventScroll:true})}
   tick();
 }
-function tick(){const t=new Date(today);t.setDate(t.getDate()+1);const s=Math.max(0,Math.floor((t-new Date())/1000));$('cd').textContent=`NEXT ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`}
+function tick(){
+  const n=new Date();
+  if(n.getDate()!==today.getDate()&&n>today){location.reload();return} // 자정이 지나면 새 문제로
+  const t=new Date(today);t.setDate(t.getDate()+1);const s=Math.max(0,Math.floor((t-n)/1000));
+  $('cd').textContent=`${$('cd').dataset.streak||''}새 문제까지 ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
+}
 const timer=setInterval(tick,1000);
+const SITE=/^https?:/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)?location.origin+location.pathname:'https://chaenny3000.github.io/momo/';
 $('share').onclick=()=>{
   const em={g:'🟩',y:'🟨',o:'🟧',x:'⬛'};
-  const txt=`오늘의 초성 #${day+1} ${score()}점\n`+S.set.map((q,k)=>`${ICON[q.c]} ${em[grade(S.res[k])]}`).join('\n');
+  const ok=S.res.filter(r=>r.ok).length,first=S.res.filter(r=>r.ok&&r.w===0).length;
+  const st=store.get('cho-stats',{streak:0});
+  const txt=[`🐰 오늘의 초성 · ${dateShort}`,
+    `5문제 중 ${ok}개 정답! ${score()}점${first?` (힌트 없이 ${first}개)`:''}`,
+    S.set.map((q,k)=>ICON[q.c]+em[grade(S.res[k])]).join(' '),
+    st.streak>1?`🔥 ${st.streak}일 연속 도전 중`:'',
+    '',`나보다 잘할 수 있어? 👉 ${SITE}`].filter((l,i)=>l!==''||i===4).join('\n');
+  const done=()=>{$('share').textContent='복사했어요! 카톡에 붙여넣기 해보세요';burst($('share'),18,.7)};
   const fb=()=>{if(document.querySelector('.fallback'))return;const t=document.createElement('textarea');t.className='fallback';t.rows=7;t.value=txt;$('result').querySelector('.acts').after(t);t.select()};
-  try{navigator.clipboard.writeText(txt).then(()=>{$('share').textContent='복사했어요!';burst($('share'),18,.7)},fb)}catch(e){fb()}
+  const copy=()=>{try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:txt}).catch(err=>{if(err&&err.name!=='AbortError')copy()})}else copy();
 };
 $('again').onclick=()=>{practice=true;start();$('answer').focus({preventScroll:true})};
 $('bMode').onclick=()=>{practice=!practice;start()};
 $('help').onclick=()=>$('rules').showModal();
 $('bStat').onclick=()=>{
   const st=store.get('cho-stats',{played:0,perfect:0,streak:0,best:0,total:0,last:-1});
-  $('statBody').innerHTML=`<div><b>${st.played}</b><span>플레이</span></div><div><b>${st.played?Math.round(st.total/st.played):0}</b><span>평균 점수</span></div><div><b>${st.perfect}</b><span>퍼펙트</span></div><div><b>${st.streak}</b><span>연속</span></div>`;
+  const streak=st.last>=day-1?st.streak:0;
+  $('statBody').innerHTML=st.played?`<div><b>${st.played}</b><span>푼 날</span></div><div><b>${Math.round(st.total/st.played)}</b><span>평균 점수</span></div><div><b>${st.top||0}</b><span>최고 점수</span></div><div><b>${st.perfect}</b><span>퍼펙트</span></div><div><b>${streak}</b><span>연속 도전</span></div><div><b>${st.best}</b><span>최고 연속</span></div>`
+    :`<p class="empty">아직 기록이 없어요.<br>오늘 문제 5개를 끝까지 풀면 기록이 쌓여요.</p>`;
   $('stat').showModal();
 };
 function route(){const h=location.hash.slice(1),pg=h==='about'||h==='privacy'?h:'';$('game').hidden=!!pg;$('about').hidden=pg!=='about';$('privacy').hidden=pg!=='privacy';if(pg)scrollTo(0,0)}
