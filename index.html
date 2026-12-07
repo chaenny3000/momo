@@ -242,6 +242,12 @@ dialog form{justify-content:flex-end}
 .nickmsg{font-size:12px;color:#a42869;min-height:18px;margin:8px 0 0}
 body.ranked .catbar{display:none}
 body.ranked .quiz{box-shadow:2px 2px 0 #cfb5ec,0 0 0 2px #ffe08a}
+.rankcta{margin:4px auto 14px;max-width:340px;display:flex;flex-direction:column;gap:6px}
+.btn.big{min-height:50px;font-size:15px;background:#ffd66e;box-shadow:0 4px 0 #b8963f,inset 0 2px 0 #ffffffa0;animation:talk .4s var(--pop) .5s both}
+.rankcta small{font-size:11px;color:var(--soft)}
+.diff.per{font-size:12px;padding:4px 12px}
+.diff.per.on{background:#ffd66e}
+#rankTabs[hidden]{display:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media(max-width:650px){
@@ -295,6 +301,7 @@ body.ranked .quiz{box-shadow:2px 2px 0 #cfb5ec,0 0 0 2px #ffe08a}
           <canvas class="pixel" data-icon="star" width="9" height="9" aria-hidden="true"></canvas>
           <h2 id="result-title" tabindex="-1"></h2><p class="myrank" id="myrank" hidden></p>
           <ul class="res" id="res"></ul>
+          <div class="rankcta" id="rankCtaBox"><button class="btn primary big" id="rankCta" type="button"></button><small>모두 같은 문제로 겨루는 오늘의 랭킹전 · 난이도마다 하루 한 번</small></div>
           <div class="acts"><button class="btn hint" id="up" type="button" hidden></button><button class="btn primary" id="share" type="button">결과 복사해서 공유</button><button class="btn alt" id="again" type="button">연습 모드로 더 풀기</button></div>
           <div class="cd" id="cd"></div>
         </div>
@@ -306,7 +313,7 @@ body.ranked .quiz{box-shadow:2px 2px 0 #cfb5ec,0 0 0 2px #ffe08a}
 </main>
 <dialog id="rules"><div class="bar"><span class="ttl">help.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>게임 방법</h2><ul><li>매일 5개 카테고리에서 한 문제씩, 초성을 보고 단어를 맞혀요. 띄어쓰기는 상관없어요.</li><li>틀리거나 힌트를 쓰면 하트가 하나 줄어요. 한 번에 맞히면 100점, 하트 1개 쓰면 70점, 2개 쓰면 40점에 난이도 배수를 곱해요.</li><li><b>쉬움 ×1</b> 설명이 처음부터 보이고, 힌트는 첫 글자</li><li><b>보통 ×2</b> 힌트는 설명 → 첫 글자</li><li><b>어려움 ×3</b> 어려운 단어, 힌트는 설명만</li><li><b>최고 어려움 ×5</b> 힌트 없음, 하트 2개, 문제당 30초</li><li>난이도마다 문제와 기록이 따로예요. 하루에 네 난이도 모두 도전할 수 있어요.</li><li>다 풀면 결과를 복사해서 친구에게 보내보세요. 문제는 매일 자정에 바뀌어요.</li></ul><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <dialog id="catDlg"><div class="bar"><span class="ttl">category.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>카테고리 고르기</h2><div class="chips" id="catChips"></div><p class="catmsg" id="catMsg"></p><div class="catacts"><button class="btn" id="catAll" type="button">기본 5종으로</button><form method="dialog" style="margin:0"><button class="btn">취소</button></form><button class="btn primary" id="catSave" type="button">이걸로 풀기</button></div></div></dialog>
-<dialog id="rankDlg"><div class="bar"><span class="ttl">ranking.txt · 오늘의 랭킹전</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>🏆 오늘의 랭킹</h2><p class="rdesc">같은 난이도는 모두 같은 5문제를 풀어요. 난이도마다 하루 한 번만 도전할 수 있고, 점수가 같으면 더 빨리 푼 사람이 위예요. 매일 자정에 새로 시작해요.</p><div class="stattabs" id="rankTabs"></div><div class="rbox" id="rankList"></div><p class="rme" id="rankMe"></p><button class="btn primary" id="rankGo" type="button" style="width:100%">랭킹전 도전하기</button></div></dialog>
+<dialog id="rankDlg"><div class="bar"><span class="ttl">ranking.txt · 오늘의 랭킹전</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>🏆 오늘의 랭킹</h2><div class="stattabs" id="rankPer"></div><div class="stattabs" id="rankTabs"></div><p class="rdesc" id="rankNote"></p><div class="rbox" id="rankList"></div><p class="rme" id="rankMe"></p><button class="btn primary" id="rankGo" type="button" style="width:100%">랭킹전 도전하기</button></div></dialog>
 <dialog id="nickDlg"><div class="bar"><span class="ttl">nickname.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>닉네임 정하기</h2><p class="rdesc">랭킹에 보일 이름이에요. 한글·영문·숫자 2~10자, 실명은 쓰지 않는 걸 추천해요.</p><form id="nickForm" style="margin:0;display:flex;gap:8px"><input class="answer" id="nickIn" maxlength="10" placeholder="예: 초성고수" autocomplete="off"><button class="btn primary">시작</button></form><p class="nickmsg" id="nickMsg"></p></div></dialog>
 <dialog id="stat"><div class="bar"><span class="ttl">record.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>내 기록</h2><div class="stattabs" id="statTabs"></div><div class="stats" id="statBody"></div><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <script>
@@ -623,7 +630,8 @@ function showResult(fresh){
   const col={g:'var(--g)',y:'var(--y)',o:'var(--o)',x:'var(--x)'};
   $('res').innerHTML=S.set.map((_,k)=>{const q=item(k);return `<li style="--d:${150+k*90}ms"><i style="background:${col[grade(S.res[k])]}"></i><small>${q.c}</small><span>${q.a}</span></li>`}).join('');
   const nx=LV[li+1],nxDone=nx&&(store.get(keyOf(nx),{res:[]}).res.length>=5);
-  $('up').hidden=practice||ranked||!nx||nxDone;if(nx)$('up').textContent=`${nx.name}에 도전하기 ×${nx.mult}`;
+  $('up').hidden=practice||ranked||!nx||nxDone;
+  $('rankCtaBox').hidden=ranked;$('rankCta').textContent=`🏆 ${L.name} 랭킹전도 도전하기`;if(nx)$('up').textContent=`${nx.name}에 도전하기 ×${nx.mult}`;
   $('share').hidden=practice;$('cd').hidden=practice;$('myrank').hidden=!ranked;
   if(ranked)loadMyRank();
   $('share').textContent='친구에게 자랑하기';
@@ -658,7 +666,7 @@ $('share').onclick=()=>{
   const copy=()=>{try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}};
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:txt}).catch(err=>{if(err&&err.name!=='AbortError')copy()})}else copy();
 };
-$('again').onclick=()=>{if(ranked){openRank(li);return}practice=true;start();$('answer').focus({preventScroll:true})};
+$('again').onclick=()=>{if(ranked){openRank(li,'day');return}practice=true;start();$('answer').focus({preventScroll:true})};
 $('bMode').onclick=()=>{if(ranked){ranked=false;practice=false}else practice=!practice;start()};
 $('help').onclick=()=>$('rules').showModal();
 function statHTML(x){
@@ -681,24 +689,34 @@ async function loadMyRank(){
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtSec=s=>s>=60?`${Math.floor(s/60)}분 ${s%60}초`:`${s}초`;
-let rli=1;
-async function openRank(i){
-  rli=i;if(!$('rankDlg').open)$('rankDlg').showModal();
+let rli=1,rper='day';
+const PER=[['day','오늘'],['week','이번 주'],['all','전체 누적']];
+async function openRank(i,per){
+  rli=i;if(per)rper=per;if(!$('rankDlg').open)$('rankDlg').showModal();
+  $('rankPer').replaceChildren(...PER.map(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='diff mini per'+(k===rper?' on':'');b.textContent=n;b.onclick=()=>openRank(rli,k);return b}));
+  $('rankTabs').hidden=rper!=='day';
   $('rankTabs').replaceChildren(...LV.map((x,j)=>{const b=document.createElement('button');b.type='button';b.className='diff mini'+(j===rli?' on':'');b.textContent=x.name;b.onclick=()=>openRank(j);return b}));
+  $('rankNote').textContent=rper==='day'?'같은 난이도는 모두 같은 5문제를 풀어요. 점수가 같으면 더 빨리 푼 사람이 위예요.':rper==='week'?'이번 주 월요일부터 모든 난이도의 랭킹전 점수를 더한 순위예요.':'지금까지 모든 난이도의 랭킹전 점수를 더한 순위예요. 매일 꾸준히 할수록 올라가요.';
   $('rankList').innerHTML='<p class="empty">불러오는 중…</p>';$('rankGo').disabled=true;
-  let t;try{t=await rpc('rank_top',{p_level:rli,p_device:dev})}catch(e){$('rankList').innerHTML=`<p class="empty">${NETMSG}</p>`;return}
-  if(rli!==i)return;
-  $('rankList').innerHTML=t.top.length?`<ol class="rlist">${t.top.map(r=>`<li class="${r.me?'me':''}"><b>${r.rk}</b><span>${esc(r.nick)}${r.me?' (나)':''}</span><em>${r.score}점</em><small>${r.ok}/5 · ${fmtSec(r.secs)}</small></li>`).join('')}</ol>`
-    :'<p class="empty">아직 오늘 기록이 없어요.<br>첫 번째 랭커가 되어 보세요!</p>';
+  const want=rper+rli;let t;
+  try{t=await rpc('rank_board',{p_period:rper,p_level:rli,p_device:dev})}catch(e){$('rankList').innerHTML=`<p class="empty">${NETMSG}</p>`;return}
+  if(rper+rli!==want)return;
+  const sub=r=>rper==='day'?`${r.ok}/5 · ${fmtSec(r.secs)}`:`랭킹전 ${r.plays}회 · 정답 ${r.ok}개`;
+  $('rankList').innerHTML=t.top.length?`<ol class="rlist">${t.top.map(r=>`<li class="${r.me?'me':''}"><b>${r.rk}</b><span>${esc(r.nick)}${r.me?' (나)':''}</span><em>${r.score.toLocaleString()}점</em><small>${sub(r)}</small></li>`).join('')}</ol>`
+    :`<p class="empty">아직 ${rper==='day'?'오늘':rper==='week'?'이번 주':'누적'} 기록이 없어요.<br>첫 번째 랭커가 되어 보세요!</p>`;
   const mine=t.me;
-  $('rankMe').textContent=mine?`내 순위 ${mine.rk}위 / ${t.total}명 · ${mine.score}점`:`오늘 ${LV[rli].name} 참가자 ${t.total}명`;
-  $('rankGo').disabled=false;$('rankGo').textContent=mine?`${LV[rli].name} 랭킹전 결과 보기`:`${LV[rli].name} 랭킹전 도전하기`;
+  $('rankMe').textContent=mine?`내 순위 ${mine.rk}위 / ${t.total}명 · ${mine.score.toLocaleString()}점`:`참가자 ${t.total}명`;
+  const gl=rper==='day'?rli:li;
+  $('rankGo').disabled=false;$('rankGo').dataset.lv=gl;
+  $('rankGo').textContent=rper==='day'&&mine?`${LV[gl].name} 랭킹전 결과 보기`:`${LV[gl].name} 랭킹전 도전하기`;
 }
-$('bRank').onclick=()=>openRank(li);
-$('rankGo').onclick=()=>{const nick=store.get('cho-nick','');if(nick){$('rankDlg').close();enterRank(rli,nick)}else{$('nickIn').value='';$('nickMsg').textContent='';$('nickDlg').showModal()}};
+$('bRank').onclick=()=>openRank(li,'day');
+function goRank(i){rli=i;const nick=store.get('cho-nick','');if(nick){if($('rankDlg').open)$('rankDlg').close();enterRank(i,nick)}else{$('nickIn').value='';$('nickMsg').textContent='';$('nickDlg').showModal()}}
+$('rankGo').onclick=()=>goRank(+($('rankGo').dataset.lv||rli));
+$('rankCta').onclick=()=>goRank(li);
 $('nickForm').onsubmit=e=>{e.preventDefault();const n=$('nickIn').value.trim();
   if(n.length<2||n.length>10||!/^[가-힣a-zA-Z0-9_ ]+$/.test(n)){$('nickMsg').textContent='한글·영문·숫자 2~10자로 입력해 주세요';return}
-  $('nickDlg').close();$('rankDlg').close();enterRank(rli,n)};
+  $('nickDlg').close();if($('rankDlg').open)$('rankDlg').close();enterRank(rli,n)};
 async function enterRank(i,nick){
   feedback('랭킹전 불러오는 중…');
   let st;try{st=await rpc('rank_start',{p_level:i,p_device:dev,p_nick:nick})}
