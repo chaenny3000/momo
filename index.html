@@ -222,6 +222,23 @@ dialog form{justify-content:flex-end}
 @media(hover:hover) and (pointer:fine){.xbtn:hover{background:#fbc9df}}
 .xbtn:active{transform:translateY(1px)}
 .foot{flex-wrap:wrap;row-gap:8px}
+.rankbtn{background:#ffedab}
+.rdesc{font-size:12px;color:var(--soft);margin:0 0 10px;line-height:1.6}
+.rbox{max-height:min(46vh,360px);overflow:auto;border:2px solid var(--edge);border-radius:3px;background:#fff;margin-bottom:8px}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;padding:7px 10px;border-bottom:2px dotted #e3d6f1;font-size:13px}
+.rlist li b{grid-row:span 2;align-self:center;font:700 15px var(--mono);text-align:center}
+.rlist li:nth-child(1) b{color:#d39a00}.rlist li:nth-child(2) b{color:#8b8fa3}.rlist li:nth-child(3) b{color:#b9744a}
+.rlist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlist li em{font-style:normal;font-family:var(--mono);text-align:right}
+.rlist li small{grid-column:2/4;font-size:11px;color:var(--soft)}
+.rlist li.me{background:#fde3ef}
+.rbox .empty{padding:18px;text-align:center;margin:0;line-height:1.7}
+.rme{font-size:12px;margin:0 0 10px;text-align:center}
+.myrank{font:700 14px var(--font);color:#b4467f;margin:-4px 0 10px}
+.nickmsg{font-size:12px;color:#a42869;min-height:18px;margin:8px 0 0}
+body.ranked .catbar{display:none}
+body.ranked .quiz{box-shadow:2px 2px 0 #cfb5ec,0 0 0 2px #ffe08a}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media(max-width:650px){
@@ -250,7 +267,7 @@ dialog form{justify-content:flex-end}
 <main class="wrap">
   <header class="mast">
     <div class="brand"><span class="brand-icon" aria-hidden="true"><canvas class="pixel" data-icon="star" width="9" height="9"></canvas></span><div><h1><a href="#">오늘의 초성</a></h1><p id="sub">DAILY CHOSEONG</p></div></div>
-    <div class="mbtns"><button type="button" class="utility" id="bStat">내 기록</button><button type="button" class="utility" id="help">게임 방법</button></div>
+    <div class="mbtns"><button type="button" class="utility rankbtn" id="bRank">🏆 랭킹</button><button type="button" class="utility" id="bStat">내 기록</button><button type="button" class="utility" id="help">게임 방법</button></div>
   </header>
   <div class="window" id="game">
     <div class="bar"><span class="ttl"><canvas class="pixel" data-icon="heart" width="9" height="9" aria-hidden="true"></canvas><span id="pzl">choseong.exe</span></span><span class="wbtn" aria-hidden="true"><i>-</i><i>□</i><i>×</i></span></div>
@@ -273,7 +290,7 @@ dialog form{justify-content:flex-end}
         </div>
         <div class="result" id="result" hidden>
           <canvas class="pixel" data-icon="star" width="9" height="9" aria-hidden="true"></canvas>
-          <h2 id="result-title" tabindex="-1"></h2>
+          <h2 id="result-title" tabindex="-1"></h2><p class="myrank" id="myrank" hidden></p>
           <ul class="res" id="res"></ul>
           <div class="acts"><button class="btn hint" id="up" type="button" hidden></button><button class="btn primary" id="share" type="button">결과 복사해서 공유</button><button class="btn alt" id="again" type="button">연습 모드로 더 풀기</button></div>
           <div class="cd" id="cd"></div>
@@ -286,6 +303,8 @@ dialog form{justify-content:flex-end}
 </main>
 <dialog id="rules"><div class="bar"><span class="ttl">help.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>게임 방법</h2><ul><li>매일 5개 카테고리에서 한 문제씩, 초성을 보고 단어를 맞혀요. 띄어쓰기는 상관없어요.</li><li>틀리거나 힌트를 쓰면 하트가 하나 줄어요. 한 번에 맞히면 100점, 하트 1개 쓰면 70점, 2개 쓰면 40점에 난이도 배수를 곱해요.</li><li><b>쉬움 ×1</b> 설명이 처음부터 보이고, 힌트는 첫 글자</li><li><b>보통 ×2</b> 힌트는 설명 → 첫 글자</li><li><b>어려움 ×3</b> 어려운 단어, 힌트는 설명만</li><li><b>최고 어려움 ×5</b> 힌트 없음, 하트 2개, 문제당 30초</li><li>난이도마다 문제와 기록이 따로예요. 하루에 네 난이도 모두 도전할 수 있어요.</li><li>다 풀면 결과를 복사해서 친구에게 보내보세요. 문제는 매일 자정에 바뀌어요.</li></ul><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <dialog id="catDlg"><div class="bar"><span class="ttl">category.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>카테고리 고르기</h2><div class="chips" id="catChips"></div><p class="catmsg" id="catMsg"></p><div class="catacts"><button class="btn" id="catAll" type="button">기본 5종으로</button><form method="dialog" style="margin:0"><button class="btn">취소</button></form><button class="btn primary" id="catSave" type="button">이걸로 풀기</button></div></div></dialog>
+<dialog id="rankDlg"><div class="bar"><span class="ttl">ranking.txt · 오늘의 랭킹전</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>🏆 오늘의 랭킹</h2><p class="rdesc">같은 난이도는 모두 같은 5문제를 풀어요. 난이도마다 하루 한 번만 도전할 수 있고, 점수가 같으면 더 빨리 푼 사람이 위예요. 매일 자정에 새로 시작해요.</p><div class="stattabs" id="rankTabs"></div><div class="rbox" id="rankList"></div><p class="rme" id="rankMe"></p><button class="btn primary" id="rankGo" type="button" style="width:100%">랭킹전 도전하기</button></div></dialog>
+<dialog id="nickDlg"><div class="bar"><span class="ttl">nickname.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>닉네임 정하기</h2><p class="rdesc">랭킹에 보일 이름이에요. 한글·영문·숫자 2~10자, 실명은 쓰지 않는 걸 추천해요.</p><form id="nickForm" style="margin:0;display:flex;gap:8px"><input class="answer" id="nickIn" maxlength="10" placeholder="예: 초성고수" autocomplete="off"><button class="btn primary">시작</button></form><p class="nickmsg" id="nickMsg"></p></div></dialog>
 <dialog id="stat"><div class="bar"><span class="ttl">record.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>내 기록</h2><div class="stattabs" id="statTabs"></div><div class="stats" id="statBody"></div><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <script>
 {
@@ -390,14 +409,24 @@ function dailySet(L,li){
 }
 const randomSet=L=>{const used={};return slots(Math.random).map(c=>{const p=poolOf(c,L.pool).filter(i=>!(used[c]||[]).includes(i));const i=p[Math.floor(Math.random()*p.length)];(used[c]=used[c]||[]).push(i);return {c,i}})};
 let li=Math.min(3,Math.max(0,store.get('cho-level',1))),L=LV[li];
-let practice=false,S,lastQ=-1,lastLives=3,lastResN=0,shown=0,qTimer=0;
+let practice=false,ranked=false,RS=null,RNEXT=null,netBusy=false,S,lastQ=-1,lastLives=3,lastResN=0,shown=0,qTimer=0;
+const SB={u:'https://klrcpwjqjtvhxzlwwkmq.supabase.co',k:'sb_publishable_PNot6gSN0UH_LCwbbGga0g_DXQpZPEO'};
+let dev=store.get('cho-dev','');if(!dev){dev=Array.from({length:24},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)]).join('');store.set('cho-dev',dev)}
+async function rpc(fn,args){
+  const r=await fetch(`${SB.u}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));
+  return j;
+}
+const NETMSG='서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+const fromRS=(st,keepCur)=>({set:st.q,res:st.res,cur:keepCur!=null?keepCur:Math.min(st.cur,4),w:st.w,t0:st.remain!=null?Date.now()-(30-st.remain)*1000:0});
 const keyOf=x=>`cho-day-${day}-${x.k}${sig()}`;
 const KEY=()=>keyOf(L);
 const STK=()=>'cho-stats-'+L.k;
 // 예전 버전 기록은 '보통'으로 옮겨 둠
 {const old=store.get('cho-stats',null);if(old&&!store.get('cho-stats-normal',null))store.set('cho-stats-normal',old)}
-const save=()=>{if(!practice)store.set(KEY(),S)};
-const item=k=>{const q=S.set[k];const r=DATA[q.c].l[q.i];return {c:q.c,a:r[0],h:r[1]}};
+const save=()=>{if(!practice&&!ranked)store.set(KEY(),S)};
+const item=k=>{const q=S.set[k];if(ranked)return q;const r=DATA[q.c].l[q.i];return {c:q.c,a:r[0],h:r[1],ini:[...r[0]].map(cho).join(''),first:r[0][0]}};
 const grade=r=>!r.ok?'x':['g','y','o'][r.w];
 const score=()=>S.res.reduce((t,r)=>t+(r.ok?PTS[r.w]*L.mult:0),0);
 const revealed=w=>L.hints.slice(0,w);
@@ -423,6 +452,12 @@ $('catBtn').onclick=()=>{
 };
 function start(sw){
   clearInterval(qTimer);clearTimeout(autoT);
+  document.body.classList.toggle('ranked',ranked);$('diffSel').disabled=ranked;
+  if(ranked){S=fromRS(RS);$('pzl').textContent=`ranking.exe · 오늘의 랭킹전 · ${L.name}`;$('bMode').textContent='랭킹전 나가기';
+    $('sub').textContent=`🏆 ${RS.nick} · ${L.name} 랭킹전`;tabs();$('hint').hidden=!L.hints.length;
+    lastQ=-1;lastLives=L.hearts;lastResN=S.res.length;shown=score();$('score').textContent=pad(shown,4);
+    if(RS.finished){showResult(false);return}
+    $('play').hidden=false;$('result').hidden=true;say(sw?'랭킹전 시작! 모두 같은 문제야':'이어서 해볼까?');if(sw&&!RM)bunny('jump');draw('enter');return}
   if(practice){S={set:randomSet(L),res:[],cur:0,w:0};$('pzl').textContent=`practice.exe · 연습 모드 · ${L.name}`;$('bMode').textContent='오늘의 문제'}
   else{S=store.get(KEY(),null)||{set:dailySet(L,li),res:[],cur:0,w:0};$('pzl').textContent=`choseong.exe · ${dateStr}`;$('bMode').textContent='연습 모드'}
   $('sub').textContent=practice?'연습 모드 · 기록에 남지 않아요':`${dateStr}의 문제`;
@@ -467,11 +502,12 @@ function runTimer(){
   const done=S.res.length>S.cur;
   if(!L.timer||done){bar.hidden=true;return}
   if(!S.t0){S.t0=Date.now();save()}
+  if(ranked&&RNEXT)return;
   bar.hidden=false;
   const tick1=()=>{const left=Math.max(0,L.timer*1000-(Date.now()-S.t0));
     bar.firstElementChild.style.transform=`scaleX(${left/(L.timer*1000)})`;bar.dataset.s=Math.ceil(left/1000)+'초';
     bar.classList.toggle('low',left<10000);
-    if(left<=0){clearInterval(qTimer);say('시간 끝! 아쉽다');finishQ(false)}};
+    if(left<=0){clearInterval(qTimer);say('시간 끝! 아쉽다');if(ranked)rankAct('timeout');else finishQ(false)}};
   tick1();qTimer=setInterval(tick1,200);
 }
 
@@ -479,31 +515,33 @@ function draw(mode,focus){
   const k=S.cur,q=item(k),done=S.res.length>k,r=S.res[k];
   const w=done?r.w:S.w,rv=revealed(w),firstOpen=rv.includes('first');
   $('category').textContent=q.c;
-  $('len').textContent=norm(q.a).length+'글자 · '+L.name;
-  $('tiles').className='tiles'+(q.a.length>8?' sm':'');
-  $('tiles').setAttribute('aria-label',done?'정답 '+q.a:'초성 '+[...q.a].map(cho).join(' '));
-  const pending=[];let idx=0;
-  $('tiles').replaceChildren(...q.a.split(' ').map((wd,wi)=>{const g=document.createElement('div');g.className='wd';
-    [...wd].forEach((ch,ci)=>{const first=wi===0&&ci===0;const t=document.createElement('span');
-      const open=(done&&mode!=='reveal')||(first&&firstOpen&&mode!=='hint');
-      t.className='tile'+(open?(done&&!r.ok?' miss':' open'):'');t.textContent=open?ch:cho(ch);
+  const ini=q.ini,full=q.a?[...q.a]:null;
+  $('len').textContent=norm(ini).length+'글자 · '+L.name+(ranked?' · 랭킹전':'');
+  $('tiles').className='tiles'+(ini.length>8?' sm':'');
+  $('tiles').setAttribute('aria-label',done&&q.a?'정답 '+q.a:'초성 '+[...ini].join(' '));
+  const pending=[];let idx=0,pos=0;
+  $('tiles').replaceChildren(...ini.split(' ').map((wd,wi)=>{const g=document.createElement('div');g.className='wd';
+    [...wd].forEach((jm,ci)=>{const first=wi===0&&ci===0;const t=document.createElement('span');
+      const ch=full?full[pos]:(first?q.first:null);pos++;
+      const open=ch&&((done&&mode!=='reveal')||(first&&(firstOpen||q.first&&ranked&&!done)&&mode!=='hint'));
+      t.className='tile'+(open?(done&&!r.ok?' miss':' open'):'');t.textContent=open?ch:jm;
       if(mode==='enter'){t.classList.add('drop');t.style.setProperty('--d',(idx*55)+'ms')}
-      if(!open&&(mode==='reveal'||(mode==='hint'&&first)))pending.push([t,ch]);
-      idx++;g.append(t)});return g}));
+      if(!open&&ch&&(mode==='reveal'||(mode==='hint'&&first)))pending.push([t,ch]);
+      idx++;g.append(t)});pos++;return g}));
   const miss=done&&!r.ok;
   pending.forEach(([t,ch],i)=>{const go=()=>{t.textContent=ch;t.classList.add(miss?'miss':'open')};
     if(RM){go();return}
     setTimeout(()=>{t.classList.add('flip');setTimeout(go,210)},i*90)});
-  const showClue=done||L.clue0||rv.includes('clue');
+  const showClue=ranked?!!q.h:(done||L.clue0||rv.includes('clue'));
   $('clue').className='clue'+(showClue?'':' locked')+(mode==='clue'?' pop':'');
   $('clue').textContent=showClue?q.h:(L.hints.includes('clue')?'힌트를 쓰거나 틀리면 설명이 열려요':'이 난이도는 힌트가 없어요. 초성만 보고 맞혀 보세요!');
   $('answer').value='';
-  for(const id of ['answer','submit','skip'])$(id).disabled=done;
+  for(const id of ['answer','submit','skip'])$(id).disabled=done||netBusy;
   const nextHint=L.hints[w];
   $('hint').disabled=done||!nextHint||S.w>=L.hearts-1;
   $('hint').textContent=nextHint==='clue'?'✦ 힌트 (설명)':nextHint==='first'?'✦ 힌트 (첫 글자)':'✦ 힌트 다 씀';
   $('next').hidden=!done;
-  if(done){feedback(r.ok?`정답! ${q.a} · +${PTS[r.w]*L.mult}점`:`정답은 「${q.a}」였어요`,r.ok?'good':'bad');$('next').textContent=(k>=4?'결과 보기':'다음 문제')+' ⏎'}
+  if(done){feedback(r.ok?`정답! ${q.a||''} · +${PTS[r.w]*L.mult}점`:`정답은 「${q.a||''}」였어요`,r.ok?'good':'bad');$('next').textContent=(k>=4?'결과 보기':'다음 문제')+' ⏎'}
   else feedback('');
   status();
   runTimer();
@@ -525,8 +563,26 @@ function finishQ(ok){
   clearTimeout(autoT);autoT=setTimeout(goNext,ok?1500:2200); // 연출을 보여준 뒤 자동으로 다음 문제
 }
 let autoT=0;
-function goNext(){clearTimeout(autoT);if($('next').hidden||$('play').hidden)return;if(S.cur>=4){showResult(true);return}S.cur++;S.w=0;delete S.t0;save();say('이번 초성도 맞혀볼까?');draw('enter',true)}
+function goNext(){clearTimeout(autoT);if($('next').hidden||$('play').hidden)return;
+  if(ranked){const st=RNEXT;RNEXT=null;if(!st)return;if(st.finished){showResult(true);return}S=fromRS(st);say('이번 초성도 맞혀볼까?');draw('enter',true);return}if(S.cur>=4){showResult(true);return}S.cur++;S.w=0;delete S.t0;save();say('이번 초성도 맞혀볼까?');draw('enter',true)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!$('next').hidden&&!$('play').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();goNext()}});
+async function rankAct(action,guess){
+  if(netBusy||RNEXT)return;netBusy=true;['answer','submit','skip','hint'].forEach(id=>$(id).disabled=true);
+  let st;
+  try{st=await rpc('rank_act',{p_run:RS.run,p_device:dev,p_action:action,p_guess:guess||null})}
+  catch(e){netBusy=false;feedback(NETMSG,'bad');['answer','submit','skip'].forEach(id=>$(id).disabled=false);$('hint').disabled=!L.hints[S.w];return}
+  netBusy=false;RS=st;const k=S.cur;
+  if(st.last==='correct'||st.last==='fail'){
+    clearInterval(qTimer);RNEXT=st;const ok=st.last==='correct';const wPrev=S.w;
+    S={set:st.q,res:st.res,cur:k,w:wPrev,t0:S.t0};
+    say(ok?(wPrev===0?'한 번에 맞혔어! 대단해 ♡':'맞았어! 잘했어 ♡'):'괜찮아, 다음 거 가자!');
+    draw('reveal',true);clearTimeout(autoT);autoT=setTimeout(goNext,ok?1500:2200);return}
+  S={set:st.q,res:st.res,cur:k,w:st.w,t0:S.t0};
+  if(st.last==='wrong'){const h=L.hints[st.w-1];say('앗, 아깝다!');bunny('sad');draw(h==='clue'?'clue':h==='first'?'hint':'',true);
+    feedback(`「${(guess||'').trim()}」는 아니에요${h?' · '+hintMsg(h):` · 하트 ${L.hearts-st.w}개 남았어요`}`,'bad');replay($('board'),'shake')}
+  else if(st.last==='hint'){const h=L.hints[st.w-1];bunny('think');say(h==='clue'?'설명을 잘 읽어봐!':'첫 글자 보여줄게!');draw(h==='clue'?'clue':'hint',true);feedback('힌트를 썼어요 · 하트가 하나 줄었어요')}
+  else draw('',true);
+}
 function useHeart(){S.w++;if(S.w>=L.hearts){finishQ(false);return true}save();return false}
 const hintMsg=h=>h==='clue'?'설명 힌트가 열렸어요':h==='first'?'첫 글자가 열렸어요':'';
 $('answer-form').addEventListener('submit',e=>{
@@ -534,6 +590,7 @@ $('answer-form').addEventListener('submit',e=>{
   if(S.res.length>S.cur)return;
   const v=$('answer').value,g=norm(v);
   if(!g){feedback('정답을 입력해 주세요.','bad');$('answer').focus();return}
+  if(ranked){rankAct('guess',v);return}
   if(g===norm(item(S.cur).a)){finishQ(true);return}
   if(useHeart())return;
   say('앗, 아깝다!');bunny('sad');
@@ -542,14 +599,15 @@ $('answer-form').addEventListener('submit',e=>{
   feedback(`「${v.trim()}」는 아니에요${h?' · '+hintMsg(h):` · 하트 ${L.hearts-S.w}개 남았어요`}`,'bad');
   replay($('board'),'shake');
 });
-$('hint').onclick=()=>{const h=L.hints[S.w];if(!h||useHeart())return;bunny('think');say(h==='clue'?'설명을 잘 읽어봐!':'첫 글자 보여줄게!');draw(h==='clue'?'clue':'hint',true);feedback('힌트를 썼어요 · 하트가 하나 줄었어요')};
-$('skip').onclick=()=>finishQ(false);
+$('hint').onclick=()=>{const h=L.hints[S.w];if(ranked){if(h)rankAct('hint');return}if(!h||useHeart())return;bunny('think');say(h==='clue'?'설명을 잘 읽어봐!':'첫 글자 보여줄게!');draw(h==='clue'?'clue':'hint',true);feedback('힌트를 썼어요 · 하트가 하나 줄었어요')};
+$('skip').onclick=()=>{if(ranked)rankAct('skip');else finishQ(false)};
 $('next').onclick=goNext;
 
 function showResult(fresh){
   clearInterval(qTimer);$('tbar').hidden=true;
+  if(ranked){S=fromRS(RS,4);}
   status();
-  if(fresh&&!practice){
+  if(fresh&&!practice&&!ranked){
     const st=store.get(STK(),{played:0,perfect:0,streak:0,best:0,total:0,last:-1});
     if(st.last!==day){st.played++;st.total+=score();if(S.res.every(r=>r.ok))st.perfect++;st.streak=st.last===day-1?st.streak+1:1;st.best=Math.max(st.best,st.streak);st.top=Math.max(st.top||0,score());st.last=day;store.set(STK(),st)}
   }
@@ -562,11 +620,12 @@ function showResult(fresh){
   const col={g:'var(--g)',y:'var(--y)',o:'var(--o)',x:'var(--x)'};
   $('res').innerHTML=S.set.map((_,k)=>{const q=item(k);return `<li style="--d:${150+k*90}ms"><i style="background:${col[grade(S.res[k])]}"></i><small>${q.c}</small><span>${q.a}</span></li>`}).join('');
   const nx=LV[li+1],nxDone=nx&&(store.get(keyOf(nx),{res:[]}).res.length>=5);
-  $('up').hidden=practice||!nx||nxDone;if(nx)$('up').textContent=`${nx.name}에 도전하기 ×${nx.mult}`;
-  $('share').hidden=practice;$('cd').hidden=practice;
+  $('up').hidden=practice||ranked||!nx||nxDone;if(nx)$('up').textContent=`${nx.name}에 도전하기 ×${nx.mult}`;
+  $('share').hidden=practice;$('cd').hidden=practice;$('myrank').hidden=!ranked;
+  if(ranked)loadMyRank();
   $('share').textContent='친구에게 자랑하기';
   $('cd').dataset.streak=practice?'':stx.streak>1?`🔥 ${L.name} ${stx.streak}일 연속 · `:'';
-  $('again').textContent=practice?'연습 한 판 더':'연습 모드로 더 풀기';
+  $('again').textContent=ranked?'랭킹 보기':practice?'연습 한 판 더':'연습 모드로 더 풀기';
   const old=document.querySelector('.fallback');if(old)old.remove();
   say(ok===5?(nx?`완벽해! ${nx.name}도 해볼래?`:'최고 난이도 퍼펙트! 전설이야 ♡'):ok>=3?'잘했어! 내일 또 하자':'모모랑 내일 또 하자!');
   if(fresh){bunny(ok>=3?'jump':'sad');setTimeout(()=>burst($('result-title'),ok===5?80:ok>=3?40:16,ok===5?1.3:1),200);$('result-title').focus({preventScroll:true})}
@@ -585,7 +644,8 @@ $('share').onclick=()=>{
   const em={g:'🟩',y:'🟨',o:'🟧',x:'⬛'};
   const ok=S.res.filter(r=>r.ok).length,first=S.res.filter(r=>r.ok&&r.w===0).length;
   const st=store.get(STK(),{streak:0,last:-9}),streak=st.last>=day-1?st.streak:0;
-  const txt=[`🐰 오늘의 초성 · ${dateShort} · ${L.name}`,
+  const rk=ranked&&MYRANK?` · 랭킹전 ${MYRANK.rk}위/${MYRANK.total}명`:ranked?' · 랭킹전':'';
+  const txt=[`🐰 오늘의 초성 · ${dateShort} · ${L.name}${rk}`,
     `5문제 중 ${ok}개 정답! ${score()}점${first&&L.hints.length?` (힌트 없이 ${first}개)`:''}`,
     S.set.map((q,k)=>ICON[q.c]+em[grade(S.res[k])]).join(' '),
     streak>1?`🔥 ${streak}일 연속 도전 중`:'',
@@ -595,8 +655,8 @@ $('share').onclick=()=>{
   const copy=()=>{try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}};
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:txt}).catch(err=>{if(err&&err.name!=='AbortError')copy()})}else copy();
 };
-$('again').onclick=()=>{practice=true;start();$('answer').focus({preventScroll:true})};
-$('bMode').onclick=()=>{practice=!practice;start()};
+$('again').onclick=()=>{if(ranked){openRank(li);return}practice=true;start();$('answer').focus({preventScroll:true})};
+$('bMode').onclick=()=>{if(ranked){ranked=false;practice=false}else practice=!practice;start()};
 $('help').onclick=()=>$('rules').showModal();
 function statHTML(x){
   const st=store.get('cho-stats-'+x.k,{played:0});const streak=st.last>=day-1?st.streak:0;
@@ -609,6 +669,41 @@ $('bStat').onclick=()=>{
   render();$('stat').showModal();
 };
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.xbtn').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+let MYRANK=null;
+async function loadMyRank(){
+  $('myrank').textContent='순위 불러오는 중…';
+  try{const t=await rpc('rank_top',{p_level:li,p_device:dev});MYRANK=t.me?{rk:t.me.rk,total:t.total}:null;
+    $('myrank').textContent=t.me?`🏆 오늘 ${L.name} 랭킹 ${t.me.rk}위 / ${t.total}명`:'순위를 계산하고 있어요'}
+  catch(e){$('myrank').textContent=NETMSG}
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtSec=s=>s>=60?`${Math.floor(s/60)}분 ${s%60}초`:`${s}초`;
+let rli=1;
+async function openRank(i){
+  rli=i;if(!$('rankDlg').open)$('rankDlg').showModal();
+  $('rankTabs').replaceChildren(...LV.map((x,j)=>{const b=document.createElement('button');b.type='button';b.className='diff mini'+(j===rli?' on':'');b.textContent=x.name;b.onclick=()=>openRank(j);return b}));
+  $('rankList').innerHTML='<p class="empty">불러오는 중…</p>';$('rankGo').disabled=true;
+  let t;try{t=await rpc('rank_top',{p_level:rli,p_device:dev})}catch(e){$('rankList').innerHTML=`<p class="empty">${NETMSG}</p>`;return}
+  if(rli!==i)return;
+  $('rankList').innerHTML=t.top.length?`<ol class="rlist">${t.top.map(r=>`<li class="${r.me?'me':''}"><b>${r.rk}</b><span>${esc(r.nick)}${r.me?' (나)':''}</span><em>${r.score}점</em><small>${r.ok}/5 · ${fmtSec(r.secs)}</small></li>`).join('')}</ol>`
+    :'<p class="empty">아직 오늘 기록이 없어요.<br>첫 번째 랭커가 되어 보세요!</p>';
+  const mine=t.me;
+  $('rankMe').textContent=mine?`내 순위 ${mine.rk}위 / ${t.total}명 · ${mine.score}점`:`오늘 ${LV[rli].name} 참가자 ${t.total}명`;
+  $('rankGo').disabled=false;$('rankGo').textContent=mine?`${LV[rli].name} 랭킹전 결과 보기`:`${LV[rli].name} 랭킹전 도전하기`;
+}
+$('bRank').onclick=()=>openRank(li);
+$('rankGo').onclick=()=>{const nick=store.get('cho-nick','');if(nick){$('rankDlg').close();enterRank(rli,nick)}else{$('nickIn').value='';$('nickMsg').textContent='';$('nickDlg').showModal()}};
+$('nickForm').onsubmit=e=>{e.preventDefault();const n=$('nickIn').value.trim();
+  if(n.length<2||n.length>10||!/^[가-힣a-zA-Z0-9_ ]+$/.test(n)){$('nickMsg').textContent='한글·영문·숫자 2~10자로 입력해 주세요';return}
+  $('nickDlg').close();$('rankDlg').close();enterRank(rli,n)};
+async function enterRank(i,nick){
+  feedback('랭킹전 불러오는 중…');
+  let st;try{st=await rpc('rank_start',{p_level:i,p_device:dev,p_nick:nick})}
+  catch(e){const m=String(e.message);
+    if(/nick_/.test(m)){$('nickMsg').textContent=m.includes('banned')?'사용할 수 없는 닉네임이에요':'한글·영문·숫자 2~10자로 입력해 주세요';$('nickIn').value=nick;$('nickDlg').showModal();feedback('');return}
+    feedback(NETMSG,'bad');return}
+  store.set('cho-nick',st.nick);li=i;L=LV[i];RS=st;RNEXT=null;ranked=true;practice=false;start(true);
+}
 function route(){const h=location.hash.slice(1);if(h==='about'||h==='privacy')location.replace(h+'.html')}
 addEventListener('hashchange',route);
 route();
