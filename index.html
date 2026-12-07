@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eee4ff">
-<title>오늘의 초성</title>
+<title>오늘의 초성 · 하루 5문제 초성 퀴즈</title>
+<meta name="description" content="초성만 보고 맞히는 하루 5문제 퀴즈. 음식, 동물, 속담, 사자성어, 나라 문제를 풀고 친구에게 결과를 자랑해 보세요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:light;--ink:#372452;--edge:#4a346b;--soft:#6b5287;--lav:#cdb8f5;--paper:#fffaf2;--pink:#f6a5ce;--font:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"GalmuriMono11","Galmuri11",monospace;--g:#a6dfb9;--y:#ffe08a;--o:#ffbf91;--x:#c7b9d6;--pop:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.23,1,.32,1)}
@@ -242,60 +243,7 @@ dialog form{justify-content:flex-end}
     </div>
     <footer class="foot"><div class="stamps"><span id="stamp-count">정답 0 / 5</span><div class="stamps" id="stamps" aria-hidden="true"></div></div><button class="btn modebtn" id="bMode" type="button">연습 모드</button></footer>
   </div>
-  <article class="window page" id="about" hidden>
-  <div class="bar"><span class="ttl">about.txt</span><a class="btn" href="#">← 게임으로</a></div><div class="pbody">
-  <h2>오늘의 초성 소개</h2>
-  <p>오늘의 초성은 초성만 보고 정답을 맞히는 하루 한 판 퀴즈예요. 매일 자정에 음식, 동물, 속담, 사자성어, 나라 다섯 가지 카테고리에서 한 문제씩 새로 나와요. 문제는 사람마다 다르게 나오고, 한 번 푼 문제는 한동안 다시 나오지 않아요. 결과를 친구, 가족과 공유해서 누가 더 잘하는지 겨뤄 보세요.</p>
-  <h3>이렇게 즐겨요</h3>
-  <ul>
-    <li>출근길이나 쉬는 시간에 3분이면 한 판을 끝낼 수 있어요.</li>
-    <li>틀릴 때마다 설명 힌트와 첫 글자 힌트가 차례로 열려서 누구나 끝까지 풀 수 있어요.</li>
-    <li>다 풀면 이모지 결과 카드를 복사해서 단톡방에 공유해 보세요. 정답은 드러나지 않아요.</li>
-    <li>오늘 문제를 다 풀었다면 연습 모드에서 무작위 문제를 계속 풀 수 있어요.</li>
-  </ul>
-  <h3>카테고리</h3>
-  <table><tbody>
-    <tr><th>음식</th><td>찌개, 분식, 전통 간식까지 한국인이 즐겨 먹는 음식</td></tr>
-    <tr><th>동물</th><td>동물원, 바다, 숲에서 만날 수 있는 동물과 곤충</td></tr>
-    <tr><th>속담</th><td>생활 속 지혜가 담긴 우리 속담</td></tr>
-    <tr><th>사자성어</th><td>뉴스와 책에서 자주 보는 네 글자 한자 성어</td></tr>
-    <tr><th>나라</th><td>여행지와 뉴스로 익숙한 세계 여러 나라</td></tr>
-  </tbody></table>
-  <h3>기록은 어디에 저장되나요?</h3>
-  <p>오늘의 진행 상황과 플레이 기록은 회원가입 없이 지금 쓰는 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서 접속하면 기록이 보이지 않아요.</p>
-  <h3>문의</h3>
-  <p>문제 오류 제보나 제안은 <span class="blank">문의 이메일 입력</span>으로 보내주세요.</p>
-</div></article>
-  <article class="window page" id="privacy" hidden>
-  <div class="bar"><span class="ttl">privacy.txt</span><a class="btn" href="#">← 게임으로</a></div><div class="pbody">
-  <h2>개인정보처리방침</h2>
-  <p class="date">시행일: 2026년 12월 7일</p>
-  <p>오늘의 초성(이하 "서비스")은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관련 법령을 지킵니다. 이 방침은 서비스가 어떤 정보를 어떻게 다루는지 알려드리기 위한 것입니다.</p>
-  <h3>1. 수집하는 개인정보</h3>
-  <p>서비스는 회원가입이 없으며, 이름·이메일·전화번호 등 이용자를 식별할 수 있는 개인정보를 직접 수집하지 않습니다.</p>
-  <h3>2. 브라우저에 저장되는 정보</h3>
-  <p>게임 진행 상황과 플레이 기록(점수, 연속 기록)은 이용자 브라우저의 로컬 저장소(localStorage)에만 저장되며 서버로 전송되지 않습니다. 이용자는 브라우저 설정에서 사이트 데이터를 삭제해 언제든 지울 수 있습니다.</p>
-  <h3>3. 광고 및 쿠키</h3>
-  <p>서비스는 Google AdSense를 통해 광고를 게재합니다. Google 등 제3자 광고 사업자는 쿠키를 사용해 이용자의 이 사이트 및 다른 사이트 방문 기록을 바탕으로 광고를 제공할 수 있습니다.</p>
-  <ul>
-    <li>Google의 광고 쿠키 사용으로 Google과 파트너는 이용자의 방문 기록을 바탕으로 적절한 광고를 표시할 수 있습니다.</li>
-    <li>이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</li>
-    <li>Google의 데이터 사용 방식은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 파트너 사이트 정책</a>에서 확인할 수 있습니다.</li>
-    <li>브라우저 설정에서 쿠키 저장을 거부할 수 있으나, 이 경우 일부 광고가 맞춤형으로 표시되지 않을 수 있습니다.</li>
-  </ul>
-  <h3>4. 개인정보의 제3자 제공</h3>
-  <p>서비스는 이용자의 개인정보를 직접 수집하지 않으므로 제3자에게 제공하지 않습니다. 단, 위 광고 쿠키는 Google의 정책에 따라 처리됩니다.</p>
-  <h3>5. 이용자의 권리</h3>
-  <p>이용자는 브라우저 설정을 통해 저장된 데이터와 쿠키를 언제든 확인·삭제할 수 있으며, 개인정보와 관련한 문의를 아래 연락처로 할 수 있습니다.</p>
-  <h3>6. 개인정보 보호책임자</h3>
-  <table><tbody>
-    <tr><th>책임자</th><td><span class="blank">이름 입력</span></td></tr>
-    <tr><th>이메일</th><td><span class="blank">문의 이메일 입력</span></td></tr>
-  </tbody></table>
-  <h3>7. 방침의 변경</h3>
-  <p>이 방침이 바뀌면 시행일과 함께 이 페이지에 공지합니다.</p>
-</div></article>
-  <footer class="sitefoot"><nav><a href="#about">소개</a><a href="#privacy">개인정보처리방침</a></nav><div>© 2026 오늘의 초성</div></footer>
+  <footer class="sitefoot"><nav><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav><div>© 2026 오늘의 초성</div></footer>
 </main>
 <dialog id="rules"><div class="bar"><span class="ttl">help.txt</span><span class="wbtn" aria-hidden="true"><i>×</i></span></div><div class="in"><h2>게임 방법</h2><ul><li>매일 5개 카테고리에서 한 문제씩, 초성을 보고 단어를 맞혀요. 띄어쓰기는 상관없어요.</li><li>문제마다 하트 3개. 틀리거나 힌트를 쓰면 하트가 하나 줄어요.</li><li>첫 번째 힌트는 설명, 두 번째 힌트는 첫 글자예요.</li><li>한 번에 맞히면 100점, 하트 1개 쓰면 70점, 2개 쓰면 40점이에요.</li><li>다 풀면 결과를 복사해서 친구에게 보내보세요. 문제는 매일 자정에 바뀌어요.</li></ul><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <dialog id="stat"><div class="bar"><span class="ttl">record.txt</span><span class="wbtn" aria-hidden="true"><i>×</i></span></div><div class="in"><h2>내 기록</h2><div class="stats" id="statBody"></div><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
@@ -545,7 +493,7 @@ $('bStat').onclick=()=>{
     :`<p class="empty">아직 기록이 없어요.<br>오늘 문제 5개를 끝까지 풀면 기록이 쌓여요.</p>`;
   $('stat').showModal();
 };
-function route(){const h=location.hash.slice(1),pg=h==='about'||h==='privacy'?h:'';$('game').hidden=!!pg;$('about').hidden=pg!=='about';$('privacy').hidden=pg!=='privacy';if(pg)scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);if(h==='about'||h==='privacy')location.replace(h+'.html')}
 addEventListener('hashchange',route);
 route();
 start();
