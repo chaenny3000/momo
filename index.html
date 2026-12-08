@@ -667,7 +667,7 @@ $('share').onclick=()=>{
     `5문제 중 ${ok}개 정답! ${score()}점${first&&L.hints.length?` (힌트 없이 ${first}개)`:''}`,
     S.set.map((q,k)=>ICON[q.c]+em[grade(S.res[k])]).join(' '),
     streak>1?`🔥 ${streak}일 연속 도전 중`:'',
-    '',`${L.name} 난이도, 나보다 잘할 수 있어? 👉 ${SITE}`].filter((l,i)=>l!==''||i===4).join('\n');
+    '',`${L.name} 난이도, 나보다 잘할 수 있어? 👉 ${SITE}?utm_source=share&utm_medium=friend`].filter((l,i)=>l!==''||i===4).join('\n');
   const done=()=>{$('share').textContent='복사했어요! 카톡에 붙여넣기 해보세요';burst($('share'),18,.7)};
   const fb=()=>{if(document.querySelector('.fallback'))return;const t=document.createElement('textarea');t.className='fallback';t.rows=7;t.value=txt;$('result').querySelector('.acts').after(t);t.select()};
   const copy=()=>{try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}};
