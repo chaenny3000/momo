@@ -996,8 +996,9 @@ async function pushUI(){
   try{if(await pushSub())return}catch(e){return}
   box.hidden=false;$('pushTxt').textContent='🔔 내일 새 문제가 나오면 알려 드릴까요?';b.textContent='알림 받기';
   b.onclick=async()=>{b.disabled=true;b.textContent='켜는 중…';
-    try{await pushOn();$('pushTxt').textContent='🔔 알림을 켰어요! 매일 아침 9시에 알려 드릴게요';b.hidden=true;sfx('correct');burst(box,24,.8)}
-    catch(e){b.disabled=false;b.textContent='알림 받기';$('pushTxt').textContent=e.message==='denied'?'알림이 막혀 있어요. 브라우저 설정에서 허용해 주세요':'알림을 켜지 못했어요. 잠시 후 다시 눌러 주세요'}};
+    const slow=setTimeout(()=>{if(Notification.permission==='default')$('pushTxt').textContent='🔔 주소창의 종 모양(또는 자물쇠) 아이콘을 눌러 알림을 허용해 주세요'},2500);
+    try{await pushOn();clearTimeout(slow);$('pushTxt').textContent='🔔 알림을 켰어요! 매일 아침 9시에 알려 드릴게요';b.hidden=true;sfx('correct');burst(box,24,.8)}
+    catch(e){clearTimeout(slow);b.disabled=false;b.textContent='알림 받기';$('pushTxt').textContent=e.message==='denied'?'알림이 막혀 있어요. 브라우저 설정에서 허용해 주세요':'알림을 켜지 못했어요. 잠시 후 다시 눌러 주세요'}};
 }
 async function pushSetUI(){
   const r=$('pushSet'),b=$('pushSetBtn');r.hidden=true;if(!pushOK())return;
