@@ -162,6 +162,8 @@ form{margin-top:12px;display:flex;gap:8px}
 .result .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .result .alt{background:#eee1ff}
 .cd{font:12px var(--mono);margin-top:12px;color:#5d427d}
+.forest{display:inline-block;margin-top:12px;padding:4px 2px;font:12px var(--mono);color:#5d427d;text-decoration:underline dotted;text-underline-offset:3px}
+.forest:hover{color:#3e2a5c}
 .fallback{width:100%;max-width:330px;margin-top:10px;font:12px/1.5 var(--mono);border:2px solid var(--edge);border-radius:3px;padding:8px}
 
 .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#e8d6fa;border-top:2px solid var(--edge);font-size:12px}
@@ -357,12 +359,13 @@ body.myq .sel{visibility:hidden}
           <div class="pushbox" id="pushBox" hidden><span id="pushTxt"></span><button class="btn mini primary" id="pushBtn" type="button">알림 받기</button></div>
           <div class="acts"><button class="btn hint" id="up" type="button" hidden></button><button class="btn alt" id="again" type="button">연습 모드로 더 풀기</button></div>
           <div class="cd" id="cd"></div>
+          <a class="forest" href="https://forest.momogarden.kr/">🎋 오늘 속 터진 일 있었어? 대나무숲에서 태워버리기 →</a>
         </div>
       </section>
     </div>
     <footer class="foot"><div class="stamps"><span id="stamp-count">정답 0 / 5</span><div class="stamps" id="stamps" aria-hidden="true"></div></div><div class="ctrls"><label class="sel"><span class="sr">난이도</span><select id="diffSel" aria-label="난이도"></select></label><button class="btn modebtn" id="bMode" type="button">연습 모드</button></div></footer>
   </div>
-  <footer class="sitefoot"><nav><a href="./">게임</a><a href="quiz.html">초성 퀴즈 모음</a><a href="guide.html">풀이 팁</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav><div>문의 doreen078@naver.com · © 2026 오늘의 초성</div></footer>
+  <footer class="sitefoot"><nav><a href="./">게임</a><a href="quiz.html">초성 퀴즈 모음</a><a href="guide.html">풀이 팁</a><a href="https://forest.momogarden.kr/">대나무숲</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav><div>문의 doreen078@naver.com · © 2026 오늘의 초성</div></footer>
 </main>
 <dialog id="rules"><div class="bar"><span class="ttl">help.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>게임 방법</h2><ul><li>매일 5개 카테고리에서 한 문제씩, 초성을 보고 단어를 맞혀요. 띄어쓰기는 상관없어요.</li><li>틀리거나 힌트를 쓰면 하트가 하나 줄어요. 한 번에 맞히면 100점, 하트 1개 쓰면 70점, 2개 쓰면 40점에 난이도 배수를 곱해요.</li><li><b>쉬움 ×1</b> 설명이 처음부터 보이고, 힌트는 첫 글자</li><li><b>보통 ×2</b> 힌트는 설명 → 첫 글자</li><li><b>어려움 ×3</b> 어려운 단어, 힌트는 설명만</li><li><b>최고 어려움 ×5</b> 힌트 없음, 하트 2개, 문제당 30초</li><li>난이도마다 문제와 기록이 따로예요. 하루에 네 난이도 모두 도전할 수 있어요.</li><li>다 풀면 결과를 복사해서 친구에게 보내보세요. 문제는 매일 자정에 바뀌어요.</li></ul><form method="dialog" style="margin-top:14px"><button class="btn primary">닫기</button></form></div></dialog>
 <dialog id="catDlg"><div class="bar"><span class="ttl">category.txt</span><button class="xbtn" type="button" aria-label="닫기">×</button></div><div class="in"><h2>카테고리 고르기</h2><div class="chips" id="catChips"></div><p class="catmsg" id="catMsg"></p><div class="catacts"><button class="btn" id="catAll" type="button">기본 5종으로</button><form method="dialog" style="margin:0"><button class="btn">취소</button></form><button class="btn primary" id="catSave" type="button">이걸로 풀기</button></div></div></dialog>
